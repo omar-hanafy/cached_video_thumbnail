@@ -1,3 +1,6 @@
+/// @docImport 'image_provider.dart';
+library;
+
 import 'package:path/path.dart' as p;
 
 /// Where a video comes from.

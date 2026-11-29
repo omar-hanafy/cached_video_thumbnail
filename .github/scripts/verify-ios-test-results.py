@@ -5,7 +5,7 @@ import sys
 
 
 def verify(summary, report):
-    expected = {"ThumbnailIntegrationTests": 19, "RunnerTests": 5}
+    expected = {"ThumbnailIntegrationTests": 20, "RunnerTests": 5}
     counts = dict.fromkeys(expected, 0)
     seen = set()
 
@@ -27,14 +27,15 @@ def verify(summary, report):
     visit(report["testNodes"])
     if counts != expected:
         raise ValueError(f"Incomplete XCTest coverage: expected {expected}, got {counts}")
+    total = sum(expected.values())
     if (
         summary["result"] != "Passed"
-        or summary["totalTestCount"] != 24
-        or summary["passedTests"] != 24
+        or summary["totalTestCount"] != total
+        or summary["passedTests"] != total
         or any(summary[key] != 0 for key in ("failedTests", "skippedTests", "expectedFailures"))
     ):
         raise ValueError(f"Unsuccessful XCTest summary: {summary}")
-    print("XCTest passed all 19 Dart integration tests and 5 native cancellation tests.")
+    print("XCTest passed all 20 Dart integration tests and 5 native cancellation tests.")
 
 
 if __name__ == "__main__":

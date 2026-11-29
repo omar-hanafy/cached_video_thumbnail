@@ -1,3 +1,11 @@
+## 0.2.1
+
+- Update the example to use Flutter's standalone Material widgets. The
+  Playground now starts with a bundled video so you can generate your first
+  thumbnail offline.
+- Restore the Gallery’s MP4 and MOV links and use a small, streamable M4V
+  test pattern for the 30-second exact-seek example.
+
 ## 0.2.0
 
 - **Breaking:** requires Flutter 3.47.7 and Dart 3.13.5 or newer (Dart 3).

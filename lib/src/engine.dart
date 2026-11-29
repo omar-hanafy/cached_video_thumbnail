@@ -1,3 +1,6 @@
+/// @docImport 'image_provider.dart';
+library;
+
 import 'dart:async';
 import 'dart:io';
 
@@ -261,8 +264,8 @@ class ThumbnailEngine {
     _negativeCache.clear();
   }
 
-  /// Drops the cache entry backing [thumbnailKey] and its negative entry;
-  /// used by the image provider when a cached file fails to decode.
+  /// Removes the cached thumbnail and any remembered failure for [source]
+  /// and [spec]. The image provider calls this when a cached file fails to decode.
   Future<void> removeCorrupted(VideoSource source, ThumbnailSpec spec) async {
     await _ensureInitialized();
     final key = await CacheKey.compute(source, spec);

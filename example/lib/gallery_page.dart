@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'package:path_provider/path_provider.dart';
 import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'demo_catalog.dart';
 import 'metrics_dialog.dart';
@@ -98,7 +98,8 @@ class _GalleryPageState extends State<GalleryPage> {
             ActionChip(
               avatar: const Icon(Icons.query_stats, size: 18),
               label: const Text('Metrics'),
-              onPressed: () => showMetricsDialog(context),
+              onPressed: () =>
+                  showMetricsDialog(context, ThumbnailEngine.instance.metrics),
             ),
           ],
         ),
