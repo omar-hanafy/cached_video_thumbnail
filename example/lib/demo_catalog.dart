@@ -30,13 +30,14 @@ class DemoSection {
   final List<DemoEntry> entries;
 }
 
-/// Big Buck Bunny direct downloads (Blender Foundation, CC-BY).
+/// Big Buck Bunny by the Blender Foundation (CC BY 3.0).
 const bbbMp4Url =
-    'https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4';
+    'https://media.githubusercontent.com/media/livekit/media-samples/'
+    '16e8865b25175050032b2a58fff16365fad64d8d/BigBuckBunny_320x180.mp4';
 const bbbM4vUrl =
-    'https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_640x360.m4v';
+    'https://downloads.sourceforge.net/project/bunny-peach-open-movie/BigBuckBunny_640x360.m4v';
 const bbbMovUrl =
-    'https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_h264.mov';
+    'https://archive.org/download/BigBuckBunny/big_buck_bunny_720p_h264.mov';
 
 /// Big Buck Bunny as an HLS stream (Mux public test stream).
 const bbbHlsUrl = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
@@ -72,7 +73,9 @@ List<DemoSection> buildDemoSections() {
     ),
     DemoSection(
       title: 'Network: direct video links',
-      blurb: 'Big Buck Bunny from download.blender.org, three containers.',
+      blurb:
+          'Big Buck Bunny by the Blender Foundation. The MP4 comes from '
+          'LiveKit, the M4V from SourceForge and the MOV from Internet Archive.',
       entries: [
         DemoEntry(
           label: 'MP4 320x180 at 10s',
@@ -102,9 +105,7 @@ List<DemoSection> buildDemoSections() {
             maxHeight: 480,
             position: Duration(seconds: 60),
           ),
-          note:
-              'Large remote file; only the needed bytes are fetched. '
-              '(The movie itself opens on black frames, so we seek to 60s.)',
+          note: 'The movie opens on black frames, so this tile seeks to 60s.',
         ),
       ],
     ),

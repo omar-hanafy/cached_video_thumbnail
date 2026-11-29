@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'cached_video_thumbnail'
-  s.version          = '0.2.0'
+  s.version          = '0.2.1'
   s.summary          = 'High-performance video thumbnail engine for Flutter.'
   s.description      = <<-DESC
 Cached, scheduled, cancellable video thumbnail generation from asset, file,

@@ -1,9 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
 analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   exclude:
     - build/**
     - android/**
     - ios/**
-include: package:flutter_lints/flutter.yaml
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+linter:
+  rules:
+    avoid_positional_boolean_parameters: true
+    cancel_subscriptions: true
+    comment_references: true
+    deprecated_member_use_from_same_package: true
+    no_self_assignments: true
+    only_throw_errors: true
+    public_member_api_docs: true
+    test_types_in_equals: true
+    throw_in_finally: true
+    unawaited_futures: true
+    unnecessary_statements: true

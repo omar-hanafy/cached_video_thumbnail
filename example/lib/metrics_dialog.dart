@@ -1,29 +1,28 @@
-import 'package:flutter/material.dart';
 import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
+import 'package:material_ui/material_ui.dart';
 
 String _ms(Duration? d) => d == null ? '-' : '${d.inMilliseconds}ms';
 
 /// Shows the engine's current metrics snapshot in a dialog.
-void showMetricsDialog(BuildContext context) {
-  final m = ThumbnailEngine.instance.metrics;
+void showMetricsDialog(BuildContext context, ThumbnailMetrics metrics) {
   showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
       title: const Text('Engine metrics'),
       content: SingleChildScrollView(
         child: Text(
-          'requests: ${m.requests}\n'
-          'cacheHits: ${m.cacheHits}\n'
-          'coalescedJoins: ${m.coalescedJoins}\n'
-          'extractions: ${m.extractions}\n'
-          'cancellations: ${m.cancellations}\n'
-          'timeouts: ${m.timeouts}\n'
-          'failures: ${m.failures}\n'
-          'queueDepth: ${m.queueDepth}\n'
-          'activeJobs: ${m.activeJobs}\n'
-          'extract p50/p95: ${_ms(m.extractP50)} / ${_ms(m.extractP95)}\n'
+          'requests: ${metrics.requests}\n'
+          'cacheHits: ${metrics.cacheHits}\n'
+          'coalescedJoins: ${metrics.coalescedJoins}\n'
+          'extractions: ${metrics.extractions}\n'
+          'cancellations: ${metrics.cancellations}\n'
+          'timeouts: ${metrics.timeouts}\n'
+          'failures: ${metrics.failures}\n'
+          'queueDepth: ${metrics.queueDepth}\n'
+          'activeJobs: ${metrics.activeJobs}\n'
+          'extract p50/p95: ${_ms(metrics.extractP50)} / ${_ms(metrics.extractP95)}\n'
           'queue wait p50/p95: '
-          '${_ms(m.queueWaitP50)} / ${_ms(m.queueWaitP95)}',
+          '${_ms(metrics.queueWaitP50)} / ${_ms(metrics.queueWaitP95)}',
           style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
         ),
       ),

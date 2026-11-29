@@ -32,7 +32,7 @@ class FakeExtractor implements ThumbnailExtractor {
   final List<String> cancelled = [];
 
   /// Optional failure from the best-effort native cancel call.
-  Object? cancelFailure;
+  Error? cancelFailure;
 
   /// Artificial latency before completing.
   Duration delay = Duration.zero;

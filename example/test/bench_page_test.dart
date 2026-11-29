@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
 import 'package:cached_video_thumbnail_example/bench_page.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class _FailingExtractor implements ThumbnailExtractor {
   final Completer<void> gate = Completer<void>();

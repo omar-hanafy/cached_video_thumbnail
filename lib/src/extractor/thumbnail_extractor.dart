@@ -1,3 +1,6 @@
+/// @docImport '../thumbnail_exception.dart';
+library;
+
 import 'package:flutter/foundation.dart';
 
 import '../thumbnail_spec.dart';

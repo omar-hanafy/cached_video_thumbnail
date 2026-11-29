@@ -1,5 +1,5 @@
-/// Real-internet smoke tests against public Big Buck Bunny media
-/// (download.blender.org and the Mux HLS test stream).
+/// Online smoke tests for the gallery's Big Buck Bunny videos, the Mux HLS
+/// stream and a deliberate HTTP 404.
 ///
 /// These need the DEVICE to have internet access and are therefore kept out
 /// of the hermetic suite. Run explicitly:
@@ -47,42 +47,28 @@ void main() {
     }
   });
 
-  testWidgets('BBB MP4 direct link extracts a frame at 10s', (_) async {
-    final result = await engine.getThumbnail(
-      VideoSource.network(Uri.parse(bbbMp4Url)),
-      spec: const ThumbnailSpec(
-        maxWidth: 160,
-        maxHeight: 160,
-        position: Duration(seconds: 10),
-      ),
-    );
-    expect(result.wasCached, isFalse);
-    expect(result.width, 160);
-    expect(
-      result.height,
-      inInclusiveRange(89, 90),
-      reason: '320x180 fit into 160 is 160x90, +-1px decoder rounding',
-    );
-    final bytes = await File(result.filePath).readAsBytes();
-    expect(bytes[0], 0xFF);
-    expect(bytes[1], 0xD8, reason: 'jpeg magic');
-  });
-
-  testWidgets('BBB M4V direct link extracts an exact frame at 30s', (_) async {
-    final result = await engine.getThumbnail(
-      VideoSource.network(Uri.parse(bbbM4vUrl)),
-      spec: const ThumbnailSpec(
-        maxWidth: 160,
-        maxHeight: 160,
-        position: Duration(seconds: 30),
-        exact: true,
-      ),
-    );
-    expect(result.width, 160);
-    // Platform decoders round aspect-fit differently on media we do not
-    // encode ourselves: Android yields 90, iOS 89 for this file.
-    expect(result.height, inInclusiveRange(89, 90));
-  });
+  final directVideos = buildDemoSections()
+      .expand((section) => section.entries)
+      .where(
+        (entry) => entry.source is NetworkVideoSource && !entry.expectFailure,
+      );
+  for (final video in directVideos) {
+    testWidgets('extracts ${video.label}', (_) async {
+      final result = await engine.getThumbnail(
+        video.source,
+        spec: video.spec.copyWith(maxWidth: 160, maxHeight: 160),
+      );
+      expect(result.wasCached, isFalse);
+      expect(result.width, 160);
+      expect(
+        result.height,
+        inInclusiveRange(89, 90),
+        reason: 'Platform decoders can round the 16:9 fit by one pixel.',
+      );
+      final bytes = await File(result.filePath).readAsBytes();
+      expect(bytes.take(2), [0xFF, 0xD8], reason: 'JPEG signature');
+    });
+  }
 
   testWidgets(
     'BBB HLS stream either extracts or fails with a classified error',

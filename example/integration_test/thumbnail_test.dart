@@ -1,11 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
+import 'package:cached_video_thumbnail/src/extractor/pigeon_extractor.dart';
+import 'package:cached_video_thumbnail_example/playground_page.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:cached_video_thumbnail/src/extractor/pigeon_extractor.dart';
-import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
+import 'package:material_ui/material_ui.dart';
 
 const landscape = 'assets/fixtures/landscape.mp4';
 const portrait = 'assets/fixtures/portrait_rot90.mp4';
@@ -418,6 +419,44 @@ void main() {
         reason: 'aspect ratio must survive the fit box',
       );
     });
+  });
+
+  testWidgets('Playground generates and displays a cached landscape frame', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: PlaygroundPage(engine: engine)),
+      ),
+    );
+    final generate = find.text('Generate');
+    await tester.scrollUntilVisible(generate, 200);
+
+    for (final status in ['extracted', 'cache hit']) {
+      await tester.tap(generate);
+      final result = find.textContaining('| $status |');
+      final deadline = DateTime.now().add(const Duration(seconds: 15));
+      while (result.evaluate().isEmpty && DateTime.now().isBefore(deadline)) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(result, findsOneWidget);
+      expect(tester.widget<Text>(result).data, startsWith('480x270 |'));
+    }
+    expect(engine.metrics.extractions, 1);
+    expect(engine.metrics.cacheHits, 1);
+
+    final preview = find.byType(Image);
+    await tester.ensureVisible(preview);
+    await precacheImage(
+      tester.widget<Image>(preview).image,
+      tester.element(preview),
+    );
+    await tester.pump();
+    final frame = tester
+        .widget<RawImage>(find.byType(RawImage).hitTestable())
+        .image;
+    expect(frame?.width, 480);
+    expect(frame?.height, 270);
   });
 
   group('load behavior', () {

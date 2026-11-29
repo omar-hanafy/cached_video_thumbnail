@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
-import 'package:path_provider/path_provider.dart';
 import 'package:cached_video_thumbnail/cached_video_thumbnail.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'demo_catalog.dart';
 import 'metrics_dialog.dart';
@@ -15,20 +15,25 @@ enum _SourceKind { asset, network, file }
 /// ThumbnailSpec knob, and inspect the raw [Thumbnail] result (path, size,
 /// wasCached, latency). Also drives prefetch, evict and clearCache.
 class PlaygroundPage extends StatefulWidget {
-  const PlaygroundPage({super.key});
+  const PlaygroundPage({super.key, this.engine});
+
+  /// An isolated engine for testing. Defaults to the shared engine.
+  final ThumbnailEngine? engine;
 
   @override
   State<PlaygroundPage> createState() => _PlaygroundPageState();
 }
 
 class _PlaygroundPageState extends State<PlaygroundPage> {
-  _SourceKind _kind = _SourceKind.network;
+  ThumbnailEngine get _engine => widget.engine ?? ThumbnailEngine.instance;
+
+  _SourceKind _kind = _SourceKind.asset;
   String _asset = landscapeAsset;
   final _urlController = TextEditingController(text: bbbMp4Url);
   final _fileController = TextEditingController();
 
   double _maxSize = 480;
-  double _positionSeconds = 10;
+  double _positionSeconds = 0;
   bool _exact = false;
   ThumbnailFormat _format = ThumbnailFormat.jpeg;
   double _quality = 80;
@@ -77,7 +82,7 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
     });
     final stopwatch = Stopwatch()..start();
     try {
-      final thumbnail = await ThumbnailEngine.instance.getThumbnail(
+      final thumbnail = await _engine.getThumbnail(
         _buildSource(),
         spec: _buildSpec(),
         priority: _priority,
@@ -106,7 +111,7 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
 
   Future<void> _prefetch() async {
     try {
-      ThumbnailEngine.instance.prefetch(_buildSource(), spec: _buildSpec());
+      _engine.prefetch(_buildSource(), spec: _buildSpec());
       _toast('Prefetch queued (lowest priority band).');
     } catch (e) {
       _toast('Invalid source: $e');
@@ -115,7 +120,7 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
 
   Future<void> _evict() async {
     try {
-      await ThumbnailEngine.instance.evict(_buildSource());
+      await _engine.evict(_buildSource());
       _toast('Evicted every cached thumbnail of this source.');
     } catch (e) {
       _toast('Invalid source: $e');
@@ -123,7 +128,7 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
   }
 
   Future<void> _clearCache() async {
-    await ThumbnailEngine.instance.clearCache();
+    await _engine.clearCache();
     _toast('Disk cache cleared.');
   }
 
@@ -400,7 +405,7 @@ class _PlaygroundPageState extends State<PlaygroundPage> {
         OutlinedButton.icon(
           icon: const Icon(Icons.query_stats, size: 18),
           label: const Text('Metrics'),
-          onPressed: () => showMetricsDialog(context),
+          onPressed: () => showMetricsDialog(context, _engine.metrics),
         ),
       ],
     );

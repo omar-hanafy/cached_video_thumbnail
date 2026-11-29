@@ -138,7 +138,7 @@ void main() {
     blocker.finish('x');
     await scheduler.drain();
     expect(ran, isFalse);
-    expect(scheduler.existing('k'), isNull);
+    expect(scheduler.existing<String>('k'), isNull);
   });
 
   test('cancelling a running job detaches it; a successful orphan result is reported', () async {
@@ -168,7 +168,7 @@ void main() {
         ),
       ),
     );
-    expect(scheduler.existing('k'), isNull);
+    expect(scheduler.existing<String>('k'), isNull);
 
     worker.finish('late-result');
     await scheduler.drain();
@@ -304,7 +304,7 @@ void main() {
       async.elapse(const Duration(milliseconds: 1100));
       expect(error, isNotNull);
       expect(error!.code, ThumbnailErrorCode.timeout);
-      expect(scheduler.existing('k'), isNull);
+      expect(scheduler.existing<String>('k'), isNull);
 
       async.elapse(const Duration(seconds: 5));
       expect(orphans, [('k', 'late')]);
@@ -344,12 +344,12 @@ void main() {
       _long,
       worker.call,
     );
-    expect(scheduler.existing('k'), same(job));
+    expect(scheduler.existing<String>('k'), same(job));
     await pumpEventQueue();
-    expect(scheduler.existing('k'), same(job));
+    expect(scheduler.existing<String>('k'), same(job));
     worker.finish('x');
     await scheduler.drain();
-    expect(scheduler.existing('k'), isNull);
+    expect(scheduler.existing<String>('k'), isNull);
   });
 
   test('ThumbnailException from workers propagates untouched; other errors are wrapped', () async {

@@ -87,16 +87,31 @@ void main() {
     }
   });
 
-  test('healthy sources point at the expected hosts', () {
-    for (final entry in entries.where(
-      (e) => e.source is NetworkVideoSource && !e.expectFailure,
-    )) {
-      final url = (entry.source as NetworkVideoSource).url;
-      expect(
-        url.host,
-        isIn(['download.blender.org', 'test-streams.mux.dev']),
-        reason: entry.label,
-      );
-    }
+  test('the three direct videos keep their sources and seek settings', () {
+    final directVideos = [
+      for (final entry in entries)
+        if (entry.source case NetworkVideoSource(:final url)
+            when !entry.expectFailure)
+          (
+            url.host,
+            url.pathSegments.last,
+            entry.spec.position.inSeconds,
+            entry.spec.exact,
+          ),
+    ];
+    expect(
+      directVideos,
+      unorderedEquals([
+        ('media.githubusercontent.com', 'BigBuckBunny_320x180.mp4', 10, false),
+        ('downloads.sourceforge.net', 'BigBuckBunny_640x360.m4v', 30, true),
+        ('archive.org', 'big_buck_bunny_720p_h264.mov', 60, false),
+      ]),
+    );
+    expect(
+      Uri.parse(bbbMp4Url).path,
+      matches(
+        r'^/media/livekit/media-samples/[0-9a-f]{40}/BigBuckBunny_320x180\.mp4$',
+      ),
+    );
   });
 }
