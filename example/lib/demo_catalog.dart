@@ -34,10 +34,13 @@ class DemoSection {
 const bbbMp4Url =
     'https://media.githubusercontent.com/media/livekit/media-samples/'
     '16e8865b25175050032b2a58fff16365fad64d8d/BigBuckBunny_320x180.mp4';
-const bbbM4vUrl =
-    'https://archive.org/download/big-buck-bunny-640x-360_202506/BigBuckBunny_640x360.m4v';
 const bbbMovUrl =
     'https://archive.org/download/BigBuckBunny/big_buck_bunny_720p_h264.mov';
+
+/// A 32-second test pattern with a seekable M4V header.
+const exactSeekM4vUrl =
+    'https://raw.githubusercontent.com/omar-hanafy/cached_video_thumbnail/'
+    '695f2fde233c72bb08026697c827d06e1c878c2d/tool/fixtures/exact_seek.m4v';
 
 /// Big Buck Bunny as an HLS stream (Mux public test stream).
 const bbbHlsUrl = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
@@ -74,8 +77,8 @@ List<DemoSection> buildDemoSections() {
     DemoSection(
       title: 'Network: direct video links',
       blurb:
-          'Big Buck Bunny by the Blender Foundation. LiveKit hosts the MP4. '
-          'Internet Archive hosts the M4V and MOV.',
+          'Big Buck Bunny by the Blender Foundation in MP4 and MOV. '
+          'The M4V test pattern demonstrates exact seeking.',
       entries: [
         DemoEntry(
           label: 'MP4 320x180 at 10s',
@@ -88,7 +91,7 @@ List<DemoSection> buildDemoSections() {
         ),
         DemoEntry(
           label: 'M4V 640x360 at 30s, exact frame',
-          source: _net(bbbM4vUrl),
+          source: _net(exactSeekM4vUrl),
           spec: const ThumbnailSpec(
             maxWidth: 480,
             maxHeight: 480,

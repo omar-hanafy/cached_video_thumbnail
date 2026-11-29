@@ -8,8 +8,8 @@ Manual-verification app and test host for the `cached_video_thumbnail` engine.
   `VideoThumbnailImage`:
   - bundle assets (landscape + rotated portrait)
   - local files (fixtures copied to disk, `VideoSource.file`)
-  - direct links to the Blender Foundation’s Big Buck Bunny in MP4 (LiveKit),
-    M4V and MOV (Internet Archive)
+  - direct links to the Blender Foundation’s Big Buck Bunny in MP4 and MOV,
+    and a 32-second M4V test pattern for exact seeking
   - an HLS stream (`.m3u8`, platform-dependent)
   - every `ThumbnailSpec` knob: position, exact, PNG, quality, fit box,
     unconstrained, past-the-end clamping

@@ -1,4 +1,4 @@
-/// Online smoke tests for the gallery's Big Buck Bunny videos, the Mux HLS
+/// Online smoke tests for the gallery's direct video samples, the Mux HLS
 /// stream and a deliberate HTTP 404.
 ///
 /// These need the DEVICE to have internet access and are therefore kept out

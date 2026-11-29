@@ -103,9 +103,15 @@ void main() {
       directVideos,
       unorderedEquals([
         ('media.githubusercontent.com', 'BigBuckBunny_320x180.mp4', 10, false),
-        ('archive.org', 'BigBuckBunny_640x360.m4v', 30, true),
+        ('raw.githubusercontent.com', 'exact_seek.m4v', 30, true),
         ('archive.org', 'big_buck_bunny_720p_h264.mov', 60, false),
       ]),
+    );
+    expect(
+      Uri.parse(exactSeekM4vUrl).path,
+      matches(
+        r'^/omar-hanafy/cached_video_thumbnail/[0-9a-f]{40}/tool/fixtures/exact_seek\.m4v$',
+      ),
     );
     expect(
       Uri.parse(bbbMp4Url).path,
