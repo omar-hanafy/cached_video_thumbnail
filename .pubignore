@@ -44,3 +44,6 @@ doc/ai/
 AGENTS.md
 CLAUDE.md
 tool/validate_agent_plugin.dart
+
+# The example streams this fixture from an immutable Git revision.
+/tool/fixtures/
