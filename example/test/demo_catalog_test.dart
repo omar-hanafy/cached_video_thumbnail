@@ -103,7 +103,7 @@ void main() {
       directVideos,
       unorderedEquals([
         ('media.githubusercontent.com', 'BigBuckBunny_320x180.mp4', 10, false),
-        ('downloads.sourceforge.net', 'BigBuckBunny_640x360.m4v', 30, true),
+        ('archive.org', 'BigBuckBunny_640x360.m4v', 30, true),
         ('archive.org', 'big_buck_bunny_720p_h264.mov', 60, false),
       ]),
     );
